@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>クレーマーバトル</title>
+<style>
+:root{--bg:#fff7ec;--fg:#2b2118;--line:#e5d3bd;--accent:#e8590c;--ok:#2f9e44;--ng:#d6336c;--btn:#ffe8cc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120f;--fg:#f5ebe0;--line:#4a3d33;--accent:#ff922b;--ok:#69db7c;--ng:#f783ac;--btn:#3a2d24}}
+:root[data-theme="dark"]{--bg:#17120f;--fg:#f5ebe0;--line:#4a3d33;--accent:#ff922b;--ok:#69db7c;--ng:#f783ac;--btn:#3a2d24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:440px;padding:12px;text-align:center}
+.top{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px;font-size:14px}
+h1{font-size:20px;margin:6px 0}
+.row{display:flex;justify-content:center}
+.pc{width:100%;max-width:250px;border-radius:14px;padding:7px;text-align:left;position:relative;color:#222;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 3px 8px #0006}
+.pc.en{max-width:none;display:grid;grid-template-columns:128px 1fr;gap:6px;margin-bottom:10px;padding:6px}
+.pc.en .hd,.pc.en .ft{grid-column:span 2}
+.in{background:#fffbea;border-radius:8px;padding:5px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding:0 3px 3px;color:#fff;text-shadow:0 1px 2px #000a;font-weight:900}
+.hd b{font-size:15px}.hd em{font-size:18px;font-style:normal}
+.aw{position:relative;border:3px solid #e9c46a;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px #0006;line-height:0}
+.aw svg{width:100%;height:auto}
+.st{font-size:10px;text-align:center;background:#e9c46a;border-radius:0 0 6px 6px;margin:0 8px;padding:1px;font-weight:700}
+.atk{display:flex;gap:6px;align-items:center;padding:6px 3px 2px;font-size:11px;line-height:1.35;min-height:48px}
+.atk .ic{font-size:24px;flex:none}.atk b{font-size:13px}.atk em{margin-left:auto;font-size:22px;font-weight:900;font-style:normal}
+.ft{display:flex;gap:4px;flex-wrap:wrap;padding:3px 3px 0;font-size:11px;color:#fff;font-weight:700}
+.tag{background:#0007;border-radius:8px;padding:1px 8px}
+.rr{position:absolute;right:13px;top:36px;font-size:11px;font-weight:900;color:#fff;background:#000a;border-radius:6px;padding:0 6px;z-index:2}
+.rSR{box-shadow:0 0 14px 2px #ffd43b}
+.rUR{box-shadow:0 0 18px 3px #cc5de8;outline:3px solid transparent;border:3px solid transparent;background:linear-gradient(135deg,var(--a),var(--b)) padding-box,linear-gradient(120deg,#ff6b6b,#ffd43b,#51cf66,#339af0,#cc5de8,#ff6b6b) border-box;background-size:auto,300% 100%;animation:h 3s linear infinite}
+@keyframes h{to{background-position:0 0,300% 0}}
+.holo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#fff8 45%,#ff78ff55 50%,#78ffff66 55%,transparent 70%);background-size:250% 100%;mix-blend-mode:screen;animation:sh 2.6s linear infinite}
+@keyframes sh{from{background-position:150% 0}to{background-position:-50% 0}}
+.new{animation:fl .45s}@keyframes fl{from{transform:rotateY(90deg) scale(.8)}to{transform:none}}
+button{font:inherit;font-weight:700;padding:13px 8px;border-radius:12px;border:2px solid var(--line);background:var(--btn);color:var(--fg);cursor:pointer;width:100%;margin-top:8px}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}
+.big{background:var(--accent);color:#fff;border-color:var(--accent)}
+.deck{height:130px;font-size:17px;background:repeating-linear-gradient(45deg,var(--accent) 0 10px,#c2410c 10px 20px);color:#fff;border-color:#fff;box-shadow:4px 4px 0 var(--line),8px 8px 0 var(--line)}
+.res{font-size:20px;font-weight:900;margin:10px 0 2px}.w{color:var(--ok)}.l{color:var(--ng)}.sm{font-size:12px;opacity:.8}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}.duel .pc{max-width:none;padding:5px}.duel .hd b{font-size:12px}.duel .hd span{font-size:10px}.tx{font-size:11.5px;font-weight:700;line-height:1.45;background:#fff3bf;border-radius:6px;padding:5px;margin-top:4px;min-height:66px}.stt{display:flex;justify-content:space-between;font-size:11px;font-weight:900;padding-top:3px}.atk{font-size:10.5px;min-height:0;padding-top:4px}
+</style></head><body><div id="app"></div>
+<script>
+const TC={謝罪:['#4dabf7','#1864ab'],共感:['#f783ac','#a61e4d'],論理:['#69db7c','#2b8a3e'],毅然:['#ff8787','#c92a2a'],笑い:['#ffe066','#e67700'],特殊:['#da77f2','#3b1b6e'],敵:['#868e96','#2b0f0f']};
+const hs=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const T2=(x,y,t,sz,ex)=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" ${ex||''}>${t}</text>`;
+const OT=(x,y,t,sz,c)=>T2(x,y,t,sz,`font-weight="900" fill="${c}" stroke="#fff" stroke-width="3" paint-order="stroke"`);
+function bg(t){const[a,b]=TC[t],k=hs(t);let r='';for(let i=0;i<14;i++){const n=i*360/14,f=d=>[100+300*Math.cos((n+d)*Math.PI/180),120+300*Math.sin((n+d)*Math.PI/180)];r+=`<path d="M100 120L${f(-7)}L${f(7)}Z" fill="#fff" opacity=".18"/>`}
+return`<defs><radialGradient id="g${k}" cx=".5" cy=".85" r=".95"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><rect width="200" height="140" fill="url(#g${k})"/>${r}<ellipse cx="100" cy="133" rx="62" ry="8" fill="#0005"/>`}
+const EY={n:'<circle cx="-11" r="3.2"/><circle cx="11" r="3.2"/>',h:'<path d="M-16 2Q-11-6-6 2M6 2Q11-6 16 2" fill="none" stroke="#222" stroke-width="2.6"/>',a:'<circle cx="-11" cy="1" r="3"/><circle cx="11" cy="1" r="3"/><path d="M-19-8L-6-3M19-8L6-3" stroke="#222" stroke-width="3.5"/>',c:'<circle cx="-11" r="3.6"/><circle cx="11" r="3.6"/><path d="M-11 5v15M11 5v15" stroke="#4dc4ff" stroke-width="4" stroke-linecap="round"/>',d:'<path d="M-17 0H-6M6 0H17" stroke="#222" stroke-width="3.5"/><path d="M-18-7L-5-4M18-7L5-4" stroke="#222" stroke-width="3"/>'};
+const MO={n:['M-5 14Q0 17 5 14',0],h:['M-9 10Q0 26 9 10Z',1],a:['M-8 18Q0 8 8 18Z',1],c:['M-6 19Q0 12 6 19',0],d:['M-6 14H6',0]};
+function chara(o){const{hair='#4a3426',skin='#ffd9b8',suit='#339af0',mood='n',cap=0,rot=0,x=100,y=70,s=1,prop,dk='#1864ab'}=o,m=MO[mood];
+return`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-23" y="25" width="46" height="46" rx="13" fill="${suit}"/><path d="M0 27L-6 42L0 64L6 42Z" fill="#fff"/><rect x="-35" y="30" width="13" height="34" rx="6.5" fill="${suit}"/><rect x="22" y="30" width="13" height="34" rx="6.5" fill="${suit}"/><circle cx="-29" cy="66" r="7" fill="${skin}"/><circle cx="29" cy="66" r="7" fill="${skin}"/>${prop?T2(40,70,prop,34):''}<circle r="25" fill="${skin}"/>${cap?`<path d="M-26-3Q-26-32 0-32Q26-32 26-3Z" fill="${suit}"/><rect x="-28" y="-9" width="56" height="7" rx="3" fill="${dk}"/>`:`<path d="M-26 0Q-27-31 0-31Q27-31 26 0Q15-15 0-13Q-15-15-26 0Z" fill="${hair}"/>`}<ellipse cx="-17" cy="12" rx="5" ry="3" fill="#ff8787" opacity=".5"/><ellipse cx="17" cy="12" rx="5" ry="3" fill="#ff8787" opacity=".5"/><g fill="#222">${EY[mood]}</g><path d="${m[0]}" fill="${m[1]?'#8a1c1c':'none'}" stroke="#222" stroke-width="2.2"/></g>`}
+const FX={謝罪:()=>OT(40,40,'ペコッ',16,'#1864ab')+T2(150,50,'💦',22)+T2(160,82,'💦',16),
+共感:()=>[[40,40],[160,35],[150,95],[45,100]].map((p,i)=>T2(p[0],p[1],'❤️',22-i*2)).join(''),
+論理:()=>OT(42,40,'∴',30,'#2b8a3e')+OT(158,38,'!?',26,'#2b8a3e')+'<path d="M20 100H60M140 100H180M25 108H70" stroke="#fff" stroke-width="3" opacity=".7"/>',
+毅然:()=>'<path d="M30 20L45 50L35 50L50 85" fill="none" stroke="#ffe066" stroke-width="5"/><path d="M170 20L155 50L165 50L150 85" fill="none" stroke="#ffe066" stroke-width="5"/>'+OT(100,22,'NO！',20,'#c92a2a'),
+笑い:()=>OT(45,38,'ﾜﾊﾊ',18,'#e67700')+OT(158,45,'ｗｗｗ',16,'#e67700')+[[30,90,'#f03e3e'],[170,95,'#339af0'],[60,20,'#51cf66'],[140,22,'#fcc419']].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="8" height="5" fill="${p[2]}" transform="rotate(${p[0]} ${p[0]} ${p[1]})"/>`).join(''),
+特殊:()=>T2(35,35,'✨',24)+T2(165,40,'✨',28)+T2(150,100,'✨',18)+T2(48,95,'✨',16)};
+function artP(c){const sp=c.t==='特殊',h=hs(c.n);const hair=['#4a3426','#222','#c2410c','#7048e8'][h%4];
+const cape=sp?'<path d="M62 62Q100 30 138 62L150 135H50Z" fill="#e03131"/>':'';
+return`<svg viewBox="0 0 200 140">${bg(c.t)}${cape}${chara({hair,suit:sp?'#f2b705':['#339af0','#20c997','#845ef7','#fa5252'][h%4],dk:'#0006',cap:!sp,mood:{謝罪:'c',共感:'h',論理:'d',毅然:'a',笑い:'h',特殊:'d'}[c.t],rot:c.t==='謝罪'?22:0,x:c.t==='謝罪'?88:100,y:c.t==='謝罪'?78:72,prop:c.ic,s:c.r==='UR'?1.1:1})}${FX[c.t]()}</svg>`}
+function artE(e){if(e.boss)return`<svg viewBox="0 0 200 140">${bg('敵')}<g transform="translate(100 80)"><circle cx="-36" cy="-36" r="15" fill="#5a331c"/><circle cx="36" cy="-36" r="15" fill="#5a331c"/><circle r="46" fill="#7b4a2b"/><ellipse cy="16" rx="21" ry="16" fill="#d9b38c"/><ellipse cy="8" rx="7" ry="5" fill="#222"/><path d="M-6 24Q0 30 6 24" stroke="#222" stroke-width="2.5" fill="none"/><circle cx="-18" cy="-8" r="4"/><circle cx="18" cy="-8" r="4"/><path d="M-28-18L-10-10M28-18L10-10" stroke="#222" stroke-width="4"/></g>${T2(160,45,'📞',34)}${T2(35,45,'📞',24)}${OT(100,22,'殺すな！！',18,'#c92a2a')}</svg>`;
+const h=hs(e.n);return`<svg viewBox="0 0 200 140">${bg('敵')}${T2(30,40,'🔥',24)}${chara({hair:['#4a3426','#222','#868e96','#e9c46a','#7048e8','#c2410c'][h%6],suit:['#e03131','#2f9e44','#f08c00','#7048e8','#1c7ed6','#495057'][h%6],mood:'a',x:85,y:72,s:1.05})}<ellipse cx="152" cy="42" rx="32" ry="26" fill="#fff" stroke="#222" stroke-width="2"/><path d="M130 62L120 80L145 65Z" fill="#fff" stroke="#222" stroke-width="2"/>${T2(152,54,e.ic,34)}</svg>`}
+const RN=['','N','R','SR','UR'];
+Object.assign(TC,{食:['#ffa94d','#d9480f'],接客:['#4dabf7','#1864ab'],金:['#ffe066','#e67700'],公:['#69db7c','#2b8a3e'],謎:['#da77f2','#3b1b6e']});
+const AE={食:'🍙',接客:'🛎',金:'💴',公:'🏛',謎:'❓'};
+const ADV={食:'接客',接客:'金',金:'公',公:'謎',謎:'食'};
+const mu=(a,d)=>ADV[a]===d?1.5:ADV[d]===a?.7:1;
+const CR=`すじこおにぎり|🍙|食|9|16|1|「すじこおにぎりにすじこが入っていた。返金しろ」|返金要求|入ってて当然やろ
+千円札の番号|💴|金|8|14|1|「お釣りでもらった千円札の番号が気に入らない」|番号ガチャ|番号で何が変わるねん
+13時半|🕐|謎|10|16|1|「13時半では意味が分からない。専門用語を使わず午後1時半と言え」|時刻翻訳要求|それ普通の言い方やで
+電話の感謝|📞|謎|8|15|1|「電話をかけただけなのに、なぜ感謝されなければならないんだ」|感謝拒否|お礼ぐらい受け取れ
+ガチャ交換|🎰|金|10|15|1|「ガチャガチャで欲しいものが出なかったから交換しろ」|交換要求|それがガチャや
+電球の種類|💡|接客|11|18|1|「自宅の玄関の電球が切れたのに、なぜ店員が電球の種類を知らないんだ」|店員全知論|店員は電気屋ちゃう
+未発売の新刊|📚|謎|9|17|1|「まだ発売されていない漫画の最新刊が売っていない」|未来入荷要求|発売日を待て
+客から金を取るな|💰|金|13|24|2|「客から金を取るな」|無料主義|店が潰れる
+かわいすぎる|🍰|食|12|26|2|「食べ物の見た目がかわいすぎて食べられない」|愛でる拒否|食べ物やぞ
+箸の確認|🥢|接客|11|22|2|「自宅に箸がないのに、なぜ箸が必要か確認するんだ」|確認拒否|親切で聞いとるんや
+責任者の否定|👔|接客|16|28|2|「責任者を呼べと言って、現れた責任者を責任者ではないと否定する」|責任者鑑定|ほな誰を呼べと
+ズッキーニ|🥒|食|15|26|2|「ズッキーニを見て、育ちすぎたキュウリを売るなと激怒」|野菜鑑定|キュウリちゃう
+ジンジャーエール|🥤|食|14|24|2|「ジンジャーエールを注文したらショウガの味がする。交換しろ」|成分クレーム|名前通りやん
+あんこだけ食べて|🥧|食|17|28|2|「あんこが食べられないから、買ったあんパンのあんこだけ店員が食べてくれ」|代行食べ要求|店員は胃袋ちゃう
+並盛り差別|🍚|食|16|26|2|「並盛りの牛丼を注文したのに、隣の客の特盛りより少ない。差別だ」|格差告発|並盛は並盛や
+完食後返金|🍛|金|18|30|2|「カツ丼を完食してから、不満は特にないが返金してほしいと要求」|後出し返金|不満ないんかい
+400円×40個|🧮|金|15|27|2|「400円の商品を40個購入。1万6000円になるのはおかしいと怒る」|算数否定|計算合うてる
+未完の続き|📖|謎|22|38|3|「作者が亡くなって未完となった漫画の続きを売れ」|不可能依頼|作者はもう…
+横顔を正面に|📷|謎|24|40|3|「デジタル写真なのだから、横顔で写っている人物を正面向きに修正できるはずだ」|写真改変要求|それはもう別人や
+自転車入店|🚲|接客|22|36|3|「自転車に乗ったまま入店してはいけないとは、どこにも書いていない」|書いてない理論|書く必要がないんや
+元気な挨拶|📣|接客|21|38|3|「疲れているのに、元気よく入店の挨拶をされて不快だ」|挨拶拒否|元気でええやろ
+元カノ似|😒|接客|25|36|3|「店員の顔が彼氏の元カノに似ていて不快だ」|顔面クレーム|店員に罪はない
+手を振り返さない|👋|接客|23|40|3|「子どもが店員に手を振ったのに、振り返してくれなかった」|無視告発|仕事中なんや
+救急隊員|🚑|公|24|38|3|「救急隊員がコンビニに立ち寄っていた」|休憩禁止論|隊員も人間や
+運転士の水分補給|🚃|公|26|40|3|「電車の運転士が運転中に水分補給をしていた」|脱水容認拒否|熱中症になるわ
+役所のソフトクリーム|🍦|公|22|42|3|「区役所の職員が昼休みにソフトクリームを食べていた」|昼休み監視|昼休みやで
+税金を払いたくない|🏛|公|27|38|3|「税金を払いたくないので、役所でなんとかしてくれ」|納税拒否|役所は魔法使いちゃう
+バスの途中下車|🚌|公|26|40|3|「走行中のバスで、停留所ではない場所で降ろせと要求」|勝手に停留所|危ないて
+大洗の夕日|🌅|謎|34|58|4|「茨城県の大洗で海に沈む夕日を背景に写真を撮れ。朝日で代用する提案には激怒」|朝日で代用不可|太陽の向きは変えられん
+クマ殺すな電話|🐻|公|40|64|4|「街に出たクマを殺すな！！」と役所に電話し続ける|抗議の電話|役所の電話が鳴りやまない`.split('\n').map(l=>{const a=l.split('|');return{n:a[0],ic:a[1],t:a[2],a:+a[3],h:+a[4],k:+a[5],x:a[6],m:a[7],j:a[8],boss:a[0]==='クマ殺すな電話'?1:0}});
+function cardH(c,o){o=o||{};const f=o.sc||1,a=Math.round(c.a*f),h=Math.round(c.h*f),r=RN[c.k];
+return`<div class="pc r${r} ${o.cls||''}" style="--a:${TC[c.t][0]};--b:${TC[c.t][1]}"><div class="hd"><b>${c.boss&&o.boss?'👑':''}${c.n}</b><span>${AE[c.t]}${c.t}</span></div><div class="in"><div class="aw">${artE(c)}${c.k>2?'<i class="holo"></i>':''}</div><div class="tx">${c.x}</div><div class="atk"><div><b>${c.m}</b><br>${c.j}</div></div><div class="stt"><span>🔥理不尽 ${a}</span><span>🔁しつこさ ${h}</span></div></div><div class="rr">${r}</div></div>`}
+const $=i=>document.getElementById(i),app=$('app'),rnd=n=>Math.floor(Math.random()*n);
+let s,rd,en,sc,my,ph,best=0,last;
+try{best=+localStorage.getItem('cb_best')||0}catch(x){}
+function title(){app.innerHTML='<h1>📢 クレーマーバトル</h1><div class="sm" style="margin:10px 0 14px">クレームとクレームのぶつかり合い！<br>山札からクレームを1枚引いて、乱入してきた相手のクレームと勝負。<br>🔥理不尽で相手の🔁しつこさを削れ。削った割合が上なら勝ち。<br>属性は 食→接客→金→公→謎→食 の順に有利（×1.5）。<br>5戦ごとにボス。引き直しは3回まで。最高記録：'+best+'連勝</div><div class="row">'+cardH(CR[29],{})+'</div><button class="big" onclick="start()">クレーム開始</button>'}
+function start(){s=0;rd=3;nextE()}
+function nextE(){const boss=(s+1)%5===0;sc=(1+s*.1)*(boss?1.4:1);let p;do{p=boss?CR[CR.length-1]:CR[rnd(CR.length)]}while(!boss&&p===last);last=p;en=p;ph='draw';my=null;R()}
+function pick(){const x=Math.random(),k=x<.5?1:x<.8?2:x<.96?3:4,p=CR.filter(c=>c.k===k);return p[rnd(p.length)]}
+function dr(){my=pick();ph='hold';R(1)}
+function redraw(){rd--;my=pick();R(1)}
+function fight(){const ea=en.a*sc,eh=en.h*sc,m1=mu(my.t,en.t),m2=mu(en.t,my.t);
+const f1=my.a*m1*(.85+Math.random()*.3)/eh,f2=ea*m2*(.85+Math.random()*.3)/my.h,win=f1>=f2;ph='res';
+const mt=m1>1?'🎯属性有利×1.5':m1<1?'😑属性不利':'属性ふつう';
+R(0,'<div class="res '+(win?'w':'l')+'">'+(win?'🎉 クレーム勝ち！':'💀 クレーム負け…')+'</div><div class="sm">'+mt+'<br>相手のしつこさを'+Math.round(f1*100)+'%削った ／ 自分は'+Math.round(f2*100)+'%削られた</div>');
+if(win){s++;if(s>best){best=s;try{localStorage.setItem('cb_best',s)}catch(x){}}
+if(en.boss)rd++;
+app.insertAdjacentHTML('beforeend','<button class="big" onclick="nextE()">次のクレーマーへ'+(en.boss?'（引き直し+1）':'')+'</button>')}
+else app.insertAdjacentHTML('beforeend','<div class="res">結果：'+s+'連勝'+(s>=best&&s>0?' 🏅新記録！':'')+'</div><button class="big" onclick="start()">リベンジ</button>')}
+function R(anim,extra){
+let h='<div class="top"><span>🔥 '+s+'連勝</span><span>🔄 引き直し '+rd+'</span><span>🏅 最高 '+best+'</span></div>';
+const eo={sc:sc,boss:1};
+if(ph==='draw')h+='<div class="sm">相手のクレーム</div><div class="row">'+cardH(en,eo)+'</div><button class="deck" onclick="dr()">🂠 山札をタップしてクレームを引く</button>';
+else{h+='<div class="duel"><div><div class="sm">あなたのクレーム</div>'+cardH(my,{cls:anim?'new':''})+'</div><div><div class="sm">相手のクレーム</div>'+cardH(en,eo)+'</div></div>';
+if(ph==='hold')h+='<button class="big" onclick="fight()">⚔ このクレームで勝負！</button><button onclick="redraw()" '+(rd?'':'disabled')+'>🔄 引き直す（残り'+rd+'）</button>'}
+app.innerHTML=h+(extra||'')}
+title();
+</script></body></html>
